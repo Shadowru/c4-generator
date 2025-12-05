@@ -1,0 +1,72 @@
+c4_generator:
+  version: "1.0.0"
+  
+  sources:
+    code:
+      enabled: true
+      languages: ["java", "python", "javascript", "go", "csharp"]
+      directories: ["src", "app", "lib"]
+      exclude_patterns: ["test", "spec", "mock", "__pycache__"]
+    
+    docker:
+      enabled: true
+      files: ["docker-compose.yml", "docker-compose.yaml", "Dockerfile*"]
+    
+    terraform:
+      enabled: true
+      directories: ["terraform", "infra", "iac"]
+      files: ["*.tf", "*.tfvars"]
+  
+  analysis:
+    max_depth: 3
+    detect_external_services: true
+    include_test_code: false
+    
+    patterns:
+      service_patterns:
+        java:
+          - ".*Service.java$"
+          - ".*ServiceImpl.java$"
+          - ".*Controller.java$"
+        python:
+          - ".*_service.py$"
+          - ".*_api.py$"
+          - ".*_controller.py$"
+        go:
+          - ".*_service.go$"
+          - ".*_handler.go$"
+      
+      communication_patterns:
+        http:
+          java: ["@RestController", "@GetMapping", "@PostMapping"]
+          python: ["@app.route", "FastAPI", "Flask"]
+          javascript: ["@Get", "@Post", "express.Router"]
+        database:
+          java: ["@Entity", "@Repository", "@Table"]
+          python: ["@declarative_base", "class Meta:"]
+        messaging:
+          java: ["@KafkaListener", "@RabbitListener"]
+          python: ["pika", "confluent_kafka"]
+  
+  output:
+    directory: "./docs/architecture"
+    formats: ["plantuml", "mermaid", "html"]
+    split_by_level: true
+    
+    plantuml:
+      theme: "c4"
+      show_legend: true
+      show_boundaries: true
+    
+    mermaid:
+      theme: "default"
+      direction: "TB"
+    
+    html:
+      template: "default"
+      include_navigation: true
+  
+  ci_cd:
+    auto_generate_on_push: true
+    update_readme: false
+    fail_on_breaking_changes: false

@@ -1,0 +1,40 @@
+c4_generator:
+  sources:
+    code:
+      directories: ["src", "app"]
+      exclude_patterns: ["test", "__pycache__", ".pytest_cache"]
+    
+    docker:
+      files: ["docker-compose.yml", "docker-compose.prod.yml"]
+    
+    terraform:
+      directories: ["infrastructure"]
+  
+  analysis:
+    max_depth: 20
+    detect_external_services: true
+    
+    patterns:
+      service_patterns:
+        python:
+          - ".*_service.py$"
+          - ".*_api.py$"
+          - "main.py"
+        java:
+          - ".*Service.java$"
+          - ".*Controller.java$"
+  
+  output:
+    directory: "./architecture-diagrams"
+    formats: ["plantuml", "html"]
+    
+    plantuml:
+      theme: "c4"
+      show_legend: true
+    
+    html:
+      template: "modern"
+  
+  ci_cd:
+    auto_generate_on_push: true
+    update_readme: true

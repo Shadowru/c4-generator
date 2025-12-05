@@ -1,0 +1,11 @@
+---
+title: System Context Diagram
+---
+flowchart TD
+    system_main["🏢 Main System"]
+    user_end_user["👤 End User"]
+    user_admin["👤 Administrator"]
+
+    %% Relationships
+    user_end_user -. "HTTPS" .-> system_main
+    user_admin -. "HTTPS" .-> system_main

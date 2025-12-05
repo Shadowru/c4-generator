@@ -1,0 +1,12 @@
+PyYAML>=6.0
+networkx>=3.0
+pydantic>=2.0
+Jinja2>=3.0
+python-multipart>=0.0.5
+fastapi>=0.100.0
+uvicorn>=0.23.0
+watchdog>=3.0.0
+graphviz>=0.20.0
+docker>=6.0.0
+chardet>=5.0.0
+python-hcl2>=0.3.0

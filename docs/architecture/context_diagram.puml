@@ -1,0 +1,14 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title System Context Diagram
+
+System(system_main, "Main System", "The main software system under analysis")
+Person(user_end_user, "End User", "User of the system")
+Person(user_admin, "Administrator", "System administrator")
+
+Rel(user_end_user, system_main, "Uses", "HTTPS")
+Rel(user_admin, system_main, "Administers", "HTTPS")
+
+SHOW_LEGEND()
+@enduml
